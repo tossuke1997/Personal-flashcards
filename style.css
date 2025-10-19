@@ -1,0 +1,224 @@
+/* =================================
+   1. Global Reset และ Mobile Base
+   ================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* ฟอนต์ที่รองรับภาษาไทยและอังกฤษได้ดี */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+body {
+    background-color: #f4f4f9; /* สีพื้นหลังอ่อน ๆ */
+    color: #333;
+    padding: 20px;
+    max-width: 600px; /* จำกัดความกว้างสำหรับการใช้งานบนมือถือ */
+    margin: 0 auto;
+}
+
+/* =================================
+   2. Header และปุ่มหลัก
+   ================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ddd;
+}
+
+h1 {
+    font-size: 1.8em;
+    color: #007aff; /* สีฟ้าสไตล์ iOS */
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#show-add-card, #save-card {
+    background-color: #007aff;
+    color: white;
+}
+
+#show-add-card:hover, #save-card:hover {
+    background-color: #0056b3;
+}
+
+#hide-add-card {
+    background-color: #ccc;
+    color: #333;
+    margin-left: 10px;
+}
+
+/* =================================
+   3. ฟอร์มสร้าง/แก้ไขการ์ด
+   ================================= */
+#add-card-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+}
+
+#add-card-container input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+#add-card-container button {
+    width: auto;
+    display: inline-block;
+}
+
+/* คลาสสำหรับซ่อนองค์ประกอบ */
+.hidden {
+    display: none !important;
+}
+
+/* =================================
+   4. ส่วนค้นหา/จัดเรียงหมวดหมู่
+   ================================= */
+#filter-section {
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+}
+
+#category-filter {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 1em;
+    margin-left: 10px;
+}
+
+/* =================================
+   5. แฟลชการ์ด (Card Display)
+   ================================= */
+#flashcard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* ระยะห่างระหว่างการ์ด */
+}
+
+.flashcard {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    perspective: 1000px; /* สำหรับเอฟเฟกต์พลิกการ์ด */
+    position: relative;
+    min-height: 120px; /* ให้มีขนาดคงที่ */
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flashcard-inner {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden; /* ซ่อนด้านหลังเมื่อหันหน้ามา */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ด้านหน้าของการ์ด */
+.flashcard-front {
+    transform: rotateY(0deg);
+    padding: 20px;
+}
+
+/* ด้านหลังของการ์ด */
+.flashcard-back {
+    transform: rotateY(180deg);
+    background-color: #e6f7ff; /* สีพื้นหลังต่างกันเพื่อแยกแยะ */
+    padding: 20px;
+}
+
+/* เมื่อการ์ดถูกคลิกให้พลิก */
+.flashcard.flipped .flashcard-front {
+    transform: rotateY(180deg);
+}
+.flashcard.flipped .flashcard-back {
+    transform: rotateY(360deg);
+}
+
+.flashcard-content {
+    font-size: 1.2em;
+    font-weight: 500;
+    word-break: break-word; /* ป้องกันข้อความยาวเกิน */
+}
+
+/* แสดงหมวดหมู่ */
+.flashcard-categories {
+    margin-top: 10px;
+    font-size: 0.85em;
+    color: #666;
+}
+
+.flashcard-categories span {
+    display: inline-block;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    padding: 2px 8px;
+    margin: 3px;
+}
+
+/* ปุ่มจัดการ (ลบ/แก้ไข) */
+.flashcard-actions {
+    margin-top: 15px;
+    border-top: 1px dashed #eee;
+    padding-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.flashcard-actions button {
+    padding: 5px 10px;
+    font-size: 0.8em;
+    margin-left: 5px;
+}
+
+.delete-card {
+    background-color: #ff3b30; /* สีแดงสไตล์ iOS */
+    color: white;
+}
+.edit-card {
+    background-color: #ff9500; /* สีส้มสไตล์ iOS */
+    color: white;
+}
+
+/* =================================
+   6. Media Query (สำหรับขนาดหน้าจอที่ใหญ่ขึ้น)
+   ================================= */
+@media (min-width: 600px) {
+    /* ปรับแต่งเล็กน้อยสำหรับแท็บเล็ตหรือเดสก์ท็อป */
+    body {
+        padding: 40px;
+    }
+    .flashcard {
+        padding: 30px;
+    }
+}

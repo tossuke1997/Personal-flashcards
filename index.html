@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Flashcard App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>แฟลชการ์ดส่วนตัว</h1>
+        <button id="show-add-card">สร้างการ์ดใหม่</button>
+    </header>
+
+    <div id="add-card-container" class="hidden">
+        <h2>สร้าง/แก้ไข การ์ด</h2>
+        <input type="text" id="card-front" placeholder="ด้านหน้า (คำถาม/คำศัพท์)">
+        <input type="text" id="card-back" placeholder="ด้านหลัง (คำตอบ/คำแปล)">
+        <input type="text" id="card-categories" placeholder="หมวดหมู่ (คั่นด้วยคอมม่า เช่น สัตว์, ผลไม้)">
+        <button id="save-card">บันทึกการ์ด</button>
+        <button id="hide-add-card">ยกเลิก</button>
+    </div>
+
+    <div id="filter-section">
+        <label for="category-filter">ค้นหาตามหมวดหมู่:</label>
+        <select id="category-filter">
+            <option value="">ทั้งหมด</option>
+            </select>
+    </div>
+
+    <div id="flashcard-list">
+        </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
